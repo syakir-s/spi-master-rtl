@@ -114,13 +114,22 @@ The E2 reset-mid-transaction check was verified in the waveform: just before res
 
 Details, root causes and evidence for each one are in [`docs/bug_log.md`](docs/bug_log.md).
 
+## Implementation results
+
+Vivado 2025.2, `xc7a100tcsg324-1`, 100 MHz clock (`constraints/spi_master.xdc`). All specified timing constraints are met.
+
+| LUTs | Flip-flops | Setup slack (WNS) | Hold slack (WHS) |
+|---|---|---|---|
+| 34 | 43 | 5.853 ns | 0.192 ns |
+
 ## Known limitations
 
 - tCSS has zero margin: it meets the 100 ns minimum exactly. A setup wait state is planned.
 - The P2 (MOSI setup/hold) monitors have not been fault-injected yet.
 - MSB-first bit order (P3) has no dedicated monitor. It is covered indirectly, because the read and write byte checks only pass with the correct bit order.
 - The E2 reset check is verified by waveform, not by fault injection.
-- Behavioural simulation only. Not yet validated on hardware (Nexys A7 with a real ADXL362).
+- Not yet validated on hardware (Nexys A7 with a real ADXL362).
+- Input and output delays are not constrained, so timing is checked for internal paths only.
 - Single-byte register read/write only. No FIFO read (`0x0D`) or multi-byte burst.
 
 ## How this was built
